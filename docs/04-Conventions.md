@@ -25,6 +25,7 @@ Documentation in English. Identifiers in English.
   not installed. Until settled, match the surrounding file and do not
   reformat files you do not otherwise change.
 * UI from `src/components/ui/` (shadcn); accessibility is WCAG 2.1 AA.
+* No em dash in any text a user reads (UI copy, emails, docs).
 
 ## Tests
 
@@ -37,15 +38,19 @@ Documentation in English. Identifiers in English.
   from `tests/e2e/auth-helpers.ts`. Global setup resets and seeds `test.db`.
   Run with `npm run test:e2e`.
 * `tests/components/` and `tests/api/` exist and are empty.
-* A rule gets a unit test; a user flow gets an E2E test.
+* Business rules are tested in process with Vitest, the fastest tests
+  there are; E2E tests, and any that need the running app or a network,
+  only where they prove what the fast ones cannot (a user flow, the axe
+  check).
 
 ## Commits
 
-Conventional Commits: `type(scope): subject`, types `feat`, `fix`,
-`refactor`, `chore`, `docs`, `test`, `style`, `perf`. The shape of the body
-is in docs/05 §6.
+The commit message format is in docs/05 §6.
 
 ## Branches
 
-`feat/`, `fix/`, `refactor/`, `chore/`, `docs/` prefixes, with the issue
-number when there is one (`fix/270-…`). Pull requests target `main`.
+A delivery's branch is named `<slug>`, exactly as `claim.sh` creates it
+(docs/05 §5 Git, ADR-0010 amended 2026-10-26). Work outside the queue
+keeps the `feat/`, `fix/`, `refactor/`, `chore/`, `docs/` prefixes, with
+the issue number when there is one (`fix/270-…`). Pull requests target
+`main`.

@@ -54,6 +54,9 @@ Business rules live mostly in `cla-check.ts`, `access.ts` and the server
 actions; the actions also do data access directly through `prisma`. There
 is no repository layer.
 
+An abstraction is introduced on the second concrete occurrence; the
+delivery names the first.
+
 ## Data access
 
 Direct Prisma calls from server actions, route handlers, server components
